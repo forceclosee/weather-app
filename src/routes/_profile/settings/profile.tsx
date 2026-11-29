@@ -5,7 +5,7 @@ import { ChevronLeft } from "lucide-react";
 import { useMediaQuery } from "#/hook/use-media-query";
 
 import EditProfileForm from "#/components/profile/edit-profile-form";
-import Link from "#/components/ui/link";
+import { Link } from "#/components/ui/link";
 
 export const Route = createFileRoute("/_profile/settings/profile")({
 	head: () => ({

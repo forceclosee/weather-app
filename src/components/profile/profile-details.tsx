@@ -4,7 +4,7 @@ import { getRouteApi } from "@tanstack/react-router";
 import { Calendar, Settings } from "lucide-react";
 
 import { Avatar } from "#/components/ui/base-avatar";
-import Link from "#/components/ui/link";
+import { Link } from "#/components/ui/link";
 
 export default function ProfileDetails() {
 	const { user } = getRouteApi("__root__").useRouteContext();

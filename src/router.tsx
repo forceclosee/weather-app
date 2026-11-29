@@ -5,7 +5,7 @@ import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query
 import { getContext } from "#/integrations/tanstack-query/root-provider";
 
 import { Button } from "#/components/ui/aria-button";
-import Link from "#/components/ui/link";
+import { Link } from "#/components/ui/link";
 
 export function getRouter() {
 	const context = getContext();

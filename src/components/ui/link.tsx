@@ -1,22 +1,22 @@
-import { cn } from "#/utils/class-helper";
-import {
-	Link as TanstackLink,
-	type LinkComponentProps,
-} from "@tanstack/react-router";
+import type { ComponentPropsWithRef } from "react";
+import { createLink, type LinkComponent } from "@tanstack/react-router";
 
-interface Props extends MakeRequired<LinkComponentProps, "children"> {
+import { cn } from "#/utils/class-helper";
+
+interface Props extends ComponentPropsWithRef<"a"> {
 	variant?: "plain" | "primary" | "secondary";
 }
 
-export default function Link({
-	to,
+const BaseLink = ({
+	ref,
 	variant = "primary",
 	children,
 	className,
-}: Props) {
+	...props
+}: Props) => {
 	return (
-		<TanstackLink
-			to={to}
+		<a
+			ref={ref}
 			className={cn(
 				"flex cursor-pointer items-center justify-center font-medium text-text transition-all duration-200 max-block-max trim-text *:shrink-0 active:scale-95",
 				{
@@ -28,8 +28,15 @@ export default function Link({
 						variant === "secondary",
 				},
 				className,
-			)}>
+			)}
+			{...props}>
 			{children}
-		</TanstackLink>
+		</a>
 	);
-}
+};
+
+const CreatedLinkComponent = createLink(BaseLink);
+
+export const Link: LinkComponent<typeof BaseLink> = (props) => {
+	return <CreatedLinkComponent preload={"intent"} {...props} />;
+};

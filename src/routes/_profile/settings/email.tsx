@@ -8,7 +8,7 @@ import { useMediaQuery } from "#/hook/use-media-query";
 import ChangeEmailForm from "#/components/profile/change-email-form";
 import ChangeEmailVerifyOtpForm from "#/components/profile/change-email-verify-otp-form";
 import ResendOtp from "#/components/profile/resend-otp";
-import Link from "#/components/ui/link";
+import { Link } from "#/components/ui/link";
 
 export const Route = createFileRoute("/_profile/settings/email")({
 	head: () => ({

@@ -17,7 +17,7 @@ import { classList } from "#/utils/class-helper";
 
 import { Button } from "#/components/ui/aria-button";
 import { Avatar } from "#/components/ui/base-avatar";
-import Link from "#/components/ui/link";
+import { Link } from "#/components/ui/link";
 
 export default function ProfileDropdown() {
 	const { user } = getRouteApi("__root__").useRouteContext();
