@@ -13,7 +13,7 @@ import { classList } from "#/utils/class-helper";
 import { useToastManager } from "#/components/ui/base-toast";
 
 interface Props {
-	type: "email-verification" | "change-email" | "reset-password";
+	type: "email-verification" | "change-email" | "reset-password" | "sign-in";
 	email?: string;
 	newEmail?: string;
 }
@@ -44,6 +44,12 @@ export default function ResendOtp({ type, email, newEmail }: Props) {
 				case "reset-password":
 					return authClient.emailOtp.requestPasswordReset({
 						email: email ?? "",
+					});
+
+				case "sign-in":
+					return authClient.emailOtp.sendVerificationOtp({
+						email: email ?? "",
+						type: "sign-in",
 					});
 			}
 		};

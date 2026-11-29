@@ -21,6 +21,7 @@ export const auth = betterAuth({
 				enabled: true,
 			},
 			overrideDefaultEmailVerification: true,
+			disableSignUp: true,
 
 			async sendVerificationOTP({ type, email, otp }) {
 				switch (type) {
@@ -43,6 +44,14 @@ export const auth = betterAuth({
 					case "forget-password":
 						await sendEmail({
 							type: "forget-password",
+							to: email,
+							otp: otp,
+						});
+						break;
+
+					case "sign-in":
+						await sendEmail({
+							type: "sign-in",
 							to: email,
 							otp: otp,
 						});
