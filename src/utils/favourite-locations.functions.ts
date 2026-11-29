@@ -1,22 +1,21 @@
 import { createServerFn } from "@tanstack/react-start";
+import { and, desc, eq } from "drizzle-orm";
 
 import { getSession } from "#/utils/auth.functions";
-import { db, sql } from "#/db";
-
 import {
 	MAX_FAVOURITES,
 	type AddFavouriteResult,
 	type FavouriteLocation,
 	type GetFavouriteLocationsResult,
 	type DeleteFavouriteLocationResult,
-} from "./favourites";
+} from "#/utils/favourites";
 import {
 	locationSchema,
 	type LocationInput,
 } from "#/lib/schema/location-schema";
+import { db, sql } from "#/db";
 import { favouriteLocations } from "#/db/schema/favourite-locations-schema";
-import { and, desc, eq } from "drizzle-orm";
-import { normalizeCoordinates } from "./location";
+import { normalizeCoordinates } from "#/utils/location";
 
 export const addFavouriteLocation = createServerFn({ method: "POST" })
 	.validator((data: LocationInput) => data)

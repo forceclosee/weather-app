@@ -1,12 +1,16 @@
-import { getRouteApi } from "@tanstack/react-router";
-import { useNavigate } from "@tanstack/react-router";
+import type { MouseEvent } from "react";
+import {
+	getRouteApi,
+	useNavigate,
+	type LinkProps,
+} from "@tanstack/react-router";
 
 import { authClient } from "#/lib/auth-client";
 import { Mail } from "lucide-react";
 
 import { cn } from "#/utils/class-helper";
 
-import { Button } from "#/components/ui/aria-button";
+import { Link } from "#/components/ui/link";
 
 interface Props {
 	className?: string;
@@ -17,7 +21,11 @@ export default function VerifyBanner({ className }: Props) {
 
 	const navigate = useNavigate();
 
-	const handleClick = async () => {
+	const verifyRoute: LinkProps["to"] = "/verify";
+
+	const handleClick = async (e: MouseEvent) => {
+		e.preventDefault();
+
 		if (!user) return;
 
 		await authClient.emailOtp.sendVerificationOtp({
@@ -25,7 +33,7 @@ export default function VerifyBanner({ className }: Props) {
 			type: "email-verification",
 		});
 
-		navigate({ to: "/verify" });
+		navigate({ to: verifyRoute });
 	};
 
 	return (
@@ -42,7 +50,9 @@ export default function VerifyBanner({ className }: Props) {
 				<span>Please verify your email address to access all features.</span>
 			</p>
 
-			<Button onClick={handleClick}>Verify Email</Button>
+			<Link to={verifyRoute} onClick={handleClick}>
+				Verify Email
+			</Link>
 		</div>
 	);
 }

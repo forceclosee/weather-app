@@ -24,7 +24,7 @@ export async function sendEmail({ type, to, otp }: SendEmailParams) {
 		"sign-in": "Verify your login",
 		"change-email": "Confirm your new email address",
 		"forget-password": "Confirm your password reset",
-	};
+	} satisfies Record<SendEmailParams["type"], string>;
 
 	await resend.emails.send({
 		from: "Forecast <no-reply@verify.forecast.web.id>",

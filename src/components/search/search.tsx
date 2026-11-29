@@ -18,7 +18,7 @@ import FavouriteLocationList from "#/components/search/favourite-location-list";
 
 interface Props extends ComponentProps<"div"> {}
 
-export default function Search({ className }: Props) {
+export default function Search({ className, ...props }: Props) {
 	const inputId = useId();
 
 	const [isOpen, setIsOpen] = useState(false);
@@ -34,7 +34,7 @@ export default function Search({ className }: Props) {
 	}, [inputValue]);
 
 	return (
-		<div className={cn("@container/search inline-full", className)}>
+		<div className={cn("@container/search inline-full", className)} {...props}>
 			<DialogTrigger>
 				<Button
 					variant="secondary"

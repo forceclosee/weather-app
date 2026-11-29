@@ -5,13 +5,11 @@ import { loginSchema } from "#/lib/schema/login-schema";
 import { authClient } from "#/lib/auth-client";
 
 import { useToastManager } from "#/components/ui/base-toast";
-import Link from "../ui/link";
-
-const routeApi = getRouteApi("/_auth/login");
+import { Link } from "#/components/ui/link";
 
 export default function LoginForm() {
 	const navigate = useNavigate();
-	const { redirect } = routeApi.useSearch();
+	const { redirect } = getRouteApi("/_auth/login").useSearch();
 
 	const toastManager = useToastManager();
 

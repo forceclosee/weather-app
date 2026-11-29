@@ -74,6 +74,7 @@ export default function ChangeEmailForm({ setInputMode, setNewEmail }: Props) {
 				<form.AppField name="newEmail">
 					{(field) => (
 						<field.TextField
+							type="email"
 							label="New Email"
 							description="Enter your new email address"
 							placeholder="Enter your new email address"
