@@ -1,4 +1,10 @@
-import { useRef, useState } from "react";
+import {
+	useRef,
+	useState,
+	type Dispatch,
+	type RefObject,
+	type SetStateAction,
+} from "react";
 
 import { Check, Eye, EyeOff, X } from "lucide-react";
 
@@ -8,6 +14,8 @@ import { classList, cn } from "#/utils/class-helper";
 import { passwordRules } from "#/lib/schema/signup-schema";
 
 import { Field, Input } from "#/components/ui/base-field";
+import { Popover } from "../ui/base-popover";
+import { Button } from "../ui/aria-button";
 
 interface Props {
 	label: string;
@@ -25,12 +33,11 @@ export default function PasswordField({
 
 	const inputRef = useRef<HTMLInputElement>(null);
 
+	const inputContainerRef = useRef<HTMLDivElement>(null);
+
 	const [inputType, setInputType] = useState<"password" | "text">("password");
 
-	const handleRevealButtonClick = () => {
-		setInputType((prev) => (prev === "password" ? "text" : "password"));
-		inputRef.current?.focus();
-	};
+	const [showPasswordRules, setShowPasswordRules] = useState(false);
 
 	const { errors, isBlurred, isValid, isDirty } = field.state.meta;
 
@@ -48,99 +55,146 @@ export default function PasswordField({
 					<Field.Root className="group">
 						<Field.Label>{label}</Field.Label>
 
-						<div className="grid grid-cols-[1fr_auto] inline-full">
+						<div
+							ref={inputContainerRef}
+							className={cn(
+								"grid grid-cols-[1fr_auto] items-center overflow-clip rounded-xl border border-border bg-bg-card transition-all duration-200 inline-full squircle focus-within:border-border-input focus-within:ring focus-within:ring-border-input focus-within:ring-inset hover:border-border-input hover:ring hover:ring-border-input hover:ring-inset",
+								{
+									"border-border-error focus-within:border-border-error focus-within:ring focus-within:ring-border-error focus-within:ring-inset hover:border-border-error hover:ring hover:ring-border-error hover:ring-inset":
+										isInputInvalid,
+								},
+								{
+									"border-border-success focus-within:border-border-success focus-within:ring focus-within:ring-border-success focus-within:ring-inset hover:border-border-success hover:ring hover:ring-border-success hover:ring-inset":
+										isInputValid,
+								},
+							)}>
 							<Input
 								ref={inputRef}
 								type={inputType}
 								name={fieldName}
 								placeholder={placeholder}
 								value={field.state.value}
-								className={cn(
-									"rounded-se-none rounded-ee-none border-y border-s border-border bg-bg-card ps-4 pe-0 group-has-hover:border-border-input group-has-hover:ring-input-password group-has-focus:border-border-input group-has-focus:ring-input-password",
-									{
-										"border-border-error group-has-hover:border-border-error group-has-hover:ring-input-password-invalid group-has-focus:border-border-error group-has-focus:ring-input-password-invalid":
-											isInputInvalid,
-									},
-									{
-										"border-border-success group-has-hover:border-border-success group-has-hover:ring-input-password-valid group-has-focus:border-border-success group-has-focus:ring-input-password-valid":
-											isInputValid,
-									},
-								)}
+								className="ps-4"
 								onChange={(e) => field.handleChange(e.target.value)}
-								onBlur={field.handleBlur}
+								onFocus={() => setShowPasswordRules(true)}
+								onBlur={() => {
+									field.handleBlur();
+									setShowPasswordRules(false);
+								}}
 								aria-invalid={isInputInvalid}
 							/>
 
 							{/* reveal password */}
-							<button
-								type="button"
-								className={cn(
-									"inset-e-0 cursor-pointer justify-items-center rounded-se-xl rounded-ee-xl border-y border-e border-border bg-bg-card text-text-muted transition-all duration-200 block-12 inline-12 squircle group-has-hover:border-border-input group-has-hover:ring-input-reveal group-has-focus:border-border-input group-has-focus:ring-input-reveal hover:text-text focus:text-text focus-visible:outline-offset-0",
-									{
-										"border-border-error group-has-hover:border-border-error group-has-hover:ring-input-reveal-invalid group-has-focus:border-border-error group-has-focus:ring-input-reveal-invalid":
-											isInputInvalid,
-									},
-									{
-										"border-border-success group-has-hover:border-border-success group-has-hover:ring-input-reveal-valid group-has-focus:border-border-success group-has-focus:ring-input-reveal-valid":
-											isInputValid,
-									},
-								)}
-								onClick={handleRevealButtonClick}
-								aria-label="Toggle password visibility"
-								aria-pressed={inputType === "text"}>
-								{inputType === "password" ? (
-									<Eye className="block-5 inline-auto" />
-								) : (
-									<EyeOff className="block-5 inline-auto" />
-								)}
-							</button>
+							<RevealPasswordButton
+								inputType={inputType}
+								setInputType={setInputType}
+							/>
 						</div>
 
+						{/* error message */}
 						{isInputInvalid && (
-							<Field.Error
-								match={true}
-								className={classList({ "sr-only": havePasswordRules })}>
-								{errors[0]?.message}
-							</Field.Error>
+							<Field.Error match={true}>{errors[0]?.message}</Field.Error>
 						)}
 
+						{/* password rules */}
 						{havePasswordRules && (
-							<ul
-								className={cn(
-									"hidden overflow-clip opacity-0 transition-all transition-discrete duration-200 block-0 group-has-focus:block group-has-focus:opacity-100 group-has-focus:block-auto group-has-aria-[invalid=true]:block group-has-aria-[invalid=true]:opacity-100 group-has-aria-[invalid=true]:block-auto starting:opacity-0! starting:block-0!",
-									{ "hidden! opacity-0! block-0!": isInputValid },
-								)}>
-								{passwordRules.map((rule) => {
-									const isPassed = rule.test(field.state.value || "");
-
-									return (
-										<li
-											key={rule.id}
-											className={classList(
-												"flex items-center gap-2",
-												isPassed ? "text-text-success" : "text-text-muted",
-											)}>
-											{isPassed ? (
-												<Check
-													strokeWidth={3}
-													className="block-[1em] inline-auto"
-												/>
-											) : (
-												<X
-													strokeWidth={3}
-													className="text-text-error block-[1em] inline-auto"
-												/>
-											)}
-
-											<span>{rule.label}</span>
-										</li>
-									);
-								})}
-							</ul>
+							<PasswordRules
+								ref={inputContainerRef}
+								showPasswordRules={showPasswordRules}
+								setShowPasswordRules={setShowPasswordRules}
+								value={field.state.value}
+							/>
 						)}
 					</Field.Root>
 				);
 			}}
 		</form.Subscribe>
+	);
+}
+
+interface RevealPasswordButtonProps {
+	inputType: "password" | "text";
+	setInputType: Dispatch<SetStateAction<"password" | "text">>;
+}
+
+function RevealPasswordButton({
+	inputType,
+	setInputType,
+}: RevealPasswordButtonProps) {
+	return (
+		<Button
+			variant="plain"
+			className="rounded-lg -outline-offset-6 block-12 inline-12 squircle"
+			onClick={() =>
+				setInputType((prev) => (prev === "password" ? "text" : "password"))
+			}
+			aria-label="Toggle password visibility"
+			aria-pressed={inputType === "text"}>
+			{inputType === "password" ? (
+				<Eye className="block-5 inline-auto" />
+			) : (
+				<EyeOff className="block-5 inline-auto" />
+			)}
+		</Button>
+	);
+}
+
+interface PasswordRulesProps {
+	ref: RefObject<HTMLDivElement | null>;
+	showPasswordRules: boolean;
+	setShowPasswordRules: Dispatch<SetStateAction<boolean>>;
+	value: string;
+}
+
+function PasswordRules({
+	ref,
+	showPasswordRules,
+	setShowPasswordRules,
+	value,
+}: PasswordRulesProps) {
+	return (
+		<Popover
+			anchor={ref}
+			open={showPasswordRules}
+			onOpenChange={setShowPasswordRules}
+			initialFocus={false}
+			finalFocus={false}
+			side="left"
+			sideOffset={5}
+			collisionAvoidance={{ fallbackAxisSide: "start" }}
+			title="Password Rules"
+			titleClassName="sr-only"
+			className="max-inline-max">
+			<ul>
+				{passwordRules.map((rule) => {
+					const isPassed = rule.test(value || "");
+
+					return (
+						<li
+							key={rule.id}
+							className={classList(
+								"flex items-center gap-2",
+								isPassed
+									? "text-text-success-inverse font-medium"
+									: "text-text-inverse-muted",
+							)}>
+							{isPassed ? (
+								<Check
+									strokeWidth={3}
+									className="shrink-0 block-[1em] inline-auto"
+								/>
+							) : (
+								<X
+									strokeWidth={3}
+									className="shrink-0 text-text-error-inverse block-[1em] inline-auto"
+								/>
+							)}
+
+							<span>{rule.label}</span>
+						</li>
+					);
+				})}
+			</ul>
+		</Popover>
 	);
 }

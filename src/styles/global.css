@@ -31,8 +31,9 @@
 	);
 
 	--color-text: light-dark(oklch(0.1 0 none), oklch(0.9 0 none));
-	--color-text-inverse: light-dark(oklch(0.9 0 none), oklch(0.1 0 none));
 	--color-text-muted: light-dark(oklch(0.3 0 none), oklch(0.7 0 none));
+	--color-text-inverse: light-dark(oklch(0.9 0 none), oklch(0.1 0 none));
+	--color-text-inverse-muted: light-dark(oklch(0.7 0 none), oklch(0.3 0 none));
 
 	--color-border: light-dark(oklch(0.62 0.03 270), oklch(0.47 0.03 270));
 	--color-border-muted: light-dark(oklch(0.72 0.03 270), oklch(0.38 0.03 270));
@@ -193,7 +194,7 @@
 		}
 
 		&[data-side="left"] {
-			right: -9px;
+			right: 3px;
 			rotate: 90deg;
 		}
 
@@ -720,46 +721,4 @@
 				drop-shadow(0 0 20px oklch(0.5 0 none / 0.4));
 		}
 	}
-}
-
-@utility ring-input-password {
-	box-shadow:
-		inset 1px 0 0 0 var(--color-border-input),
-		inset 0 1px 0 0 var(--color-border-input),
-		inset 0 -1px 0 0 var(--color-border-input);
-}
-
-@utility ring-input-password-valid {
-	box-shadow:
-		inset 1px 0 0 0 var(--color-border-success),
-		inset 0 1px 0 0 var(--color-border-success),
-		inset 0 -1px 0 0 var(--color-border-success);
-}
-
-@utility ring-input-password-invalid {
-	box-shadow:
-		inset 1px 0 0 0 var(--color-border-error),
-		inset 0 1px 0 0 var(--color-border-error),
-		inset 0 -1px 0 0 var(--color-border-error);
-}
-
-@utility ring-input-reveal {
-	box-shadow:
-		inset -1px 0 0 0 var(--color-border-input),
-		inset 0 1px 0 0 var(--color-border-input),
-		inset 0 -1px 0 0 var(--color-border-input);
-}
-
-@utility ring-input-reveal-valid {
-	box-shadow:
-		inset -1px 0 0 0 var(--color-border-success),
-		inset 0 1px 0 0 var(--color-border-success),
-		inset 0 -1px 0 0 var(--color-border-success);
-}
-
-@utility ring-input-reveal-invalid {
-	box-shadow:
-		inset -1px 0 0 0 var(--color-border-error),
-		inset 0 1px 0 0 var(--color-border-error),
-		inset 0 -1px 0 0 var(--color-border-error);
 }
