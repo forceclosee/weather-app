@@ -14,9 +14,7 @@ export const getFormattedDate = ({ timestamp, timezone }: Params) => {
 		weekday: "long",
 	});
 
-	const relativeDay = capitalizeFirstLetter(dt.toRelativeCalendar());
-
-	return { fullDate, weekdayLongOnly, relativeDay };
+	return { fullDate, weekdayLongOnly };
 };
 
 export const getFormattedTime = ({ timestamp, timezone }: Params): string => {

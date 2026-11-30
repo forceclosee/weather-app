@@ -91,10 +91,14 @@ function HourlyWeatherContent() {
 
 	const { data } = useSuspenseQuery(weatherQueryOptions(weatherParams));
 
-	// format first 2 days with relative day
-	const relativeDays = data.hourly.time.slice(0, 48).map((time) => {
-		return getFormattedDate({ timestamp: time, timezone: timezone })
-			.relativeDay;
+	// format first day with 'Today'
+	const todays = data.hourly.time.slice(0, 24).map(() => {
+		return "Today";
+	}) as Days[];
+
+	// format second day with 'Tomorrow'
+	const tomorrows = data.hourly.time.slice(24, 48).map(() => {
+		return "Tomorrow";
 	}) as Days[];
 
 	// format remaining days with weekday long
@@ -104,7 +108,7 @@ function HourlyWeatherContent() {
 	}) as Days[];
 
 	// all days
-	const allDays = [...relativeDays, ...weekdays];
+	const allDays = [...todays, ...tomorrows, ...weekdays];
 
 	// unique days for dropdown items
 	const days = [...new Set(allDays)];

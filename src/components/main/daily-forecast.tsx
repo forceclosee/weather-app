@@ -41,10 +41,14 @@ function DailyWeatherContent() {
 
 	const { data } = useSuspenseQuery(weatherQueryOptions(weatherParams));
 
-	// format first 2 days with relative day
-	const relativeDays = data.daily.time.slice(0, 2).map((time) => {
-		return getFormattedDate({ timestamp: time, timezone: timezone })
-			.relativeDay;
+	// format first day with 'Today'
+	const today = data.daily.time.slice(0, 1).map(() => {
+		return "Today";
+	});
+
+	// format second day with 'Tomorrow'
+	const tomorrow = data.daily.time.slice(1, 2).map(() => {
+		return "Tomorrow";
 	});
 
 	// format remaining days with weekday long
@@ -54,7 +58,7 @@ function DailyWeatherContent() {
 	});
 
 	// all days
-	const days = [...relativeDays, ...weekdays];
+	const days = [...today, ...tomorrow, ...weekdays];
 
 	const weatherCodes = data.daily.weather_code;
 
