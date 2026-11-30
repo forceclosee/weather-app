@@ -16,7 +16,7 @@ export default function Header({
 	haveProfileDropdown,
 }: Props) {
 	return (
-		<header>
+		<header className="auto-hide-header">
 			<div className="mx-auto flex items-center justify-between gap-4 p-fluid-500 inline-full max-inline-316 *:shrink-0">
 				<Link
 					to="/"
