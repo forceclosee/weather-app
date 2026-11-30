@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_profile/verify")({
 	}),
 
 	beforeLoad: async ({ context }) => {
-		if (context.user?.emailVerified) {
+		if (!context.user || context.user?.emailVerified) {
 			throw redirect({
 				to: "/dashboard",
 			});
