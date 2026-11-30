@@ -1,41 +1,5 @@
 import { z } from "zod";
-
-export const passwordRules = [
-	{
-		id: "length",
-		label: "Password must be at least 8 characters",
-		regex: null,
-		test: (val: string) => val.length >= 8,
-	},
-	{
-		id: "uppercase",
-		label: "Password must contain at least one uppercase letter",
-		regex: /[A-Z]/,
-		test: (val: string) => /[A-Z]/.test(val),
-	},
-	{
-		id: "number",
-		label: "Password must contain at least one number",
-		regex: /[0-9]/,
-		test: (val: string) => /[0-9]/.test(val),
-	},
-	{
-		id: "special",
-		label: "Password must contain at least one special character",
-		regex: /[^a-zA-Z0-9]/,
-		test: (val: string) => /[^a-zA-Z0-9]/.test(val),
-	},
-];
-
-let passwordSchema = z.string();
-
-for (const rule of passwordRules) {
-	if (rule.id === "length") {
-		passwordSchema = passwordSchema.min(8, rule.label);
-	} else if (rule.regex) {
-		passwordSchema = passwordSchema.regex(rule.regex, rule.label);
-	}
-}
+import { passwordSchema } from "#/lib/schema/password-schema";
 
 export const signupSchema = z
 	.object({
@@ -49,4 +13,4 @@ export const signupSchema = z
 		path: ["signupConfirmPassword"],
 	});
 
-export type signupSchema = z.infer<typeof signupSchema>;
+export type SignupSchema = z.infer<typeof signupSchema>;

@@ -9,13 +9,13 @@ import {
 import { Check, Eye, EyeOff, X } from "lucide-react";
 
 import { useFieldContext, useFormContext } from "#/hook/form";
+import { passwordRules } from "#/lib/schema/password-schema";
 import { toKebabCase } from "#/utils/attributes-helper";
 import { classList, cn } from "#/utils/class-helper";
-import { passwordRules } from "#/lib/schema/signup-schema";
 
 import { Field, Input } from "#/components/ui/base-field";
-import { Popover } from "../ui/base-popover";
-import { Button } from "../ui/aria-button";
+import { Popover } from "#/components/ui/base-popover";
+import { Button } from "#/components/ui/aria-button";
 
 interface Props {
 	label: string;
