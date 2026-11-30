@@ -1,5 +1,4 @@
 import GithubIcon from "#/components/icons/github-icon";
-import XIcon from "#/components/icons/x-icon";
 
 export default function Footer() {
 	return (
@@ -20,17 +19,6 @@ export default function Footer() {
 							target="_blank"
 							rel="noopener noreferrer">
 							<GithubIcon
-								className="text-text-muted block-6 inline-6 hover:text-text focus-visible:text-text"
-								aria-hidden="true"
-							/>
-						</a>
-
-						<a
-							href="https://github.com/forceclosee"
-							aria-label="X"
-							target="_blank"
-							rel="noopener noreferrer">
-							<XIcon
 								className="text-text-muted block-6 inline-6 hover:text-text focus-visible:text-text"
 								aria-hidden="true"
 							/>
