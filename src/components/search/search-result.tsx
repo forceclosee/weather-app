@@ -64,7 +64,9 @@ export default function SearchResult({ searchValue, setIsOpen }: Props) {
 
 			{/* loading state */}
 			{searchValue && isPending && (
-				<div className="search-loader max-inline-max"></div>
+				<div
+					className="submit-loader max-inline-max"
+					data-label="Search locations"></div>
 			)}
 
 			{/* error state */}

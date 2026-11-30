@@ -376,84 +376,9 @@
 		}
 	}
 
-	.search-loader {
-		--color-1: light-dark(oklch(0 0 none), oklch(1 0 none));
-		--color-2: light-dark(oklch(0 0 none / 0), oklch(1 0 none / 0));
-		--size: 0.667px;
-
-		display: inline-block;
-		position: relative;
-		font-size: calc(24 * var(--size));
-
-		&::before {
-			content: "Search locations";
-		}
-
-		&::after {
-			content: "";
-			inline-size: calc(5 * var(--size));
-			block-size: calc(5 * var(--size));
-			background: currentColor;
-			position: absolute;
-			inset-block-end: calc(10 * var(--size));
-			inset-inline-end: calc(-10 * var(--size));
-			animation: animloader 1s linear infinite;
-		}
-	}
-
-	.signup-loader {
-		--color-1: oklch(1 0 none);
-		--color-2: oklch(1 0 none / 0);
-		--size: 0.667px;
-
-		display: inline-block;
-		position: relative;
-		font-size: calc(24 * var(--size));
-
-		&::before {
-			content: "Signing up";
-		}
-
-		&::after {
-			content: "";
-			inline-size: calc(5 * var(--size));
-			block-size: calc(5 * var(--size));
-			background: currentColor;
-			position: absolute;
-			inset-block-end: calc(10 * var(--size));
-			inset-inline-end: calc(-10 * var(--size));
-			animation: animloader 1s linear infinite;
-		}
-	}
-
-	.login-loader {
-		--color-1: oklch(1 0 none);
-		--color-2: oklch(1 0 none / 0);
-		--size: 0.667px;
-
-		display: inline-block;
-		position: relative;
-		font-size: calc(24 * var(--size));
-
-		&::before {
-			content: "Logging in";
-		}
-
-		&::after {
-			content: "";
-			inline-size: calc(5 * var(--size));
-			block-size: calc(5 * var(--size));
-			background: currentColor;
-			position: absolute;
-			inset-block-end: calc(10 * var(--size));
-			inset-inline-end: calc(-10 * var(--size));
-			animation: animloader 1s linear infinite;
-		}
-	}
-
 	.logout-loader {
-		--color-1: oklch(1 0 none);
-		--color-2: oklch(1 0 none / 0);
+		--color-1: var(--color-text-error);
+		--color-2: color-mix(in oklch, var(--color-text-error), transparent 100%);
 		--size: 0.667px;
 
 		display: inline-block;
@@ -476,34 +401,9 @@
 		}
 	}
 
-	.verify-loader {
-		--color-1: oklch(1 0 none);
-		--color-2: oklch(1 0 none / 0);
-		--size: 0.667px;
-
-		display: inline-block;
-		position: relative;
-		font-size: calc(24 * var(--size));
-
-		&::before {
-			content: "Verifying";
-		}
-
-		&::after {
-			content: "";
-			inline-size: calc(5 * var(--size));
-			block-size: calc(5 * var(--size));
-			background: currentColor;
-			position: absolute;
-			inset-block-end: calc(10 * var(--size));
-			inset-inline-end: calc(-10 * var(--size));
-			animation: animloader 1s linear infinite;
-		}
-	}
-
 	.sending-loader {
-		--color-1: oklch(1 0 none);
-		--color-2: oklch(1 0 none / 0);
+		--color-1: var(--color-text-primary);
+		--color-2: color-mix(in oklch, var(--color-text-primary), transparent 100%);
 		--size: 0.667px;
 
 		display: inline-block;
@@ -512,56 +412,6 @@
 
 		&::before {
 			content: "Sending OTP";
-		}
-
-		&::after {
-			content: "";
-			inline-size: calc(5 * var(--size));
-			block-size: calc(5 * var(--size));
-			background: currentColor;
-			position: absolute;
-			inset-block-end: calc(10 * var(--size));
-			inset-inline-end: calc(-10 * var(--size));
-			animation: animloader 1s linear infinite;
-		}
-	}
-
-	.edit-profile-loader {
-		--color-1: oklch(1 0 none);
-		--color-2: oklch(1 0 none / 0);
-		--size: 0.667px;
-
-		display: inline-block;
-		position: relative;
-		font-size: calc(24 * var(--size));
-
-		&::before {
-			content: "Saving changes";
-		}
-
-		&::after {
-			content: "";
-			inline-size: calc(5 * var(--size));
-			block-size: calc(5 * var(--size));
-			background: currentColor;
-			position: absolute;
-			inset-block-end: calc(10 * var(--size));
-			inset-inline-end: calc(-10 * var(--size));
-			animation: animloader 1s linear infinite;
-		}
-	}
-
-	.request-changes-loader {
-		--color-1: oklch(1 0 none);
-		--color-2: oklch(1 0 none / 0);
-		--size: 0.667px;
-
-		display: inline-block;
-		position: relative;
-		font-size: calc(24 * var(--size));
-
-		&::before {
-			content: "Requesting changes";
 		}
 
 		&::after {
@@ -601,14 +451,6 @@
 		}
 	}
 
-	.geolocation {
-		background-color: var(--color-bg-card);
-		padding: 0.5rem;
-		opacity: 1;
-		block-size: 3rem;
-		inline-size: 100%;
-	}
-
 	@keyframes animloader {
 		0% {
 			box-shadow:
@@ -625,6 +467,14 @@
 				calc(10 * var(--size)) 0 var(--color-1),
 				calc(20 * var(--size)) 0 var(--color-1);
 		}
+	}
+
+	.geolocation {
+		background-color: var(--color-bg-card);
+		padding: 0.5rem;
+		opacity: 1;
+		block-size: 3rem;
+		inline-size: 100%;
 	}
 }
 

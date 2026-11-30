@@ -80,7 +80,9 @@ export default function EditProfileForm() {
 
 				<form.AccountSettingsSubmitButton
 					label="Save Changes"
-					labelSubmitting={<span className="edit-profile-loader"></span>}
+					labelSubmitting={
+						<span className="submit-loader" data-label="Saving changes"></span>
+					}
 				/>
 			</form.AppForm>
 		</form>

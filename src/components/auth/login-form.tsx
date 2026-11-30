@@ -112,7 +112,9 @@ export default function LoginForm() {
 
 				<form.SubmitButton
 					label="Login"
-					labelSubmitting={<span className="login-loader"></span>}
+					labelSubmitting={
+						<span className="submit-loader" data-label="Logging in"></span>
+					}
 				/>
 			</form.AppForm>
 		</form>

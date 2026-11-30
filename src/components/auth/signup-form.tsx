@@ -110,7 +110,9 @@ export default function SignupForm() {
 
 				<form.SubmitButton
 					label="Signup"
-					labelSubmitting={<span className="signup-loader"></span>}
+					labelSubmitting={
+						<span className="submit-loader" data-label="Signing up"></span>
+					}
 				/>
 			</form.AppForm>
 		</form>

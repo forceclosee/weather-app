@@ -83,7 +83,9 @@ export default function ChangeEmailVerifyOtpForm({ newEmail }: Props) {
 
 				<form.VerifyOtpSubmitButton
 					label="Verify"
-					labelSubmitting={<span className="verify-loader"></span>}
+					labelSubmitting={
+						<span className="submit-loader" data-label="Verifying"></span>
+					}
 				/>
 			</form.AppForm>
 		</form>

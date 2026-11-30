@@ -84,7 +84,11 @@ export default function ChangeEmailForm({ setInputMode, setNewEmail }: Props) {
 
 				<form.AccountSettingsSubmitButton
 					label="Request Changes"
-					labelSubmitting={<span className="request-changes-loader"></span>}
+					labelSubmitting={
+						<span
+							className="submit-loader"
+							data-label="Requesting changes"></span>
+					}
 				/>
 			</form.AppForm>
 		</form>
