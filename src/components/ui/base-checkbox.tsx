@@ -15,7 +15,7 @@ const Root = (props: RootProps) => {
 		<BaseCheckbox.Root
 			{...props}
 			className={cn(
-				"flex items-center justify-center border border-border text-text block-4 inline-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary data-checked:bg-bg-primary data-checked:text-text",
+				"flex items-center justify-center border border-border text-text scheme-dark block-4 inline-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary data-checked:bg-bg-primary data-checked:text-text",
 				props.className,
 			)}
 		/>
