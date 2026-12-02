@@ -15,12 +15,15 @@ import {
 	MenuSeparator,
 } from "#/components/ui/aria-menu";
 import { Button } from "#/components/ui/aria-button";
+import { useMediaQuery } from "#/hook/use-media-query";
 
 interface Props extends Omit<AriaPopoverProps, "children"> {
 	className?: string;
 }
 
 export default function UnitsDropdown({ className }: Props) {
+	const isDesktop = useMediaQuery("(width >= 48rem)");
+
 	const { units, setUnits } = useUnits();
 
 	const setUnit = (newState: Partial<Units>) =>
@@ -49,7 +52,7 @@ export default function UnitsDropdown({ className }: Props) {
 
 	return (
 		<MenuTrigger
-			placement="bottom start"
+			placement={isDesktop ? "bottom end" : "bottom start"}
 			popoverClassName={cn("min-inline-50", className)}>
 			<Button variant="secondary" className="group flex gap-2 *:shrink-0">
 				<Settings className="block-[1.1em] inline-auto" />
