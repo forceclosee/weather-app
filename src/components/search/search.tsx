@@ -21,12 +21,25 @@ interface Props extends ComponentProps<"div"> {}
 export default function Search({ className, ...props }: Props) {
 	const inputId = useId();
 
+	const [hasPhysicalKeyboard, setHasPhysicalKeyboard] = useState(false);
+
 	const [isOpen, setIsOpen] = useState(false);
 
 	const [inputValue, setInputValue] = useState("");
 
 	const [searchValue, setSearchValue] = useState("");
 
+	// check if device has physical keyboard
+	useEffect(() => {
+		const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+		const canHover = window.matchMedia("(hover: hover)").matches;
+
+		if (hasFinePointer && canHover) {
+			setHasPhysicalKeyboard(true);
+		}
+	}, []);
+
+	// debounce
 	useEffect(() => {
 		const timeout = setTimeout(() => setSearchValue(inputValue.trim()), 500);
 
@@ -64,7 +77,7 @@ export default function Search({ className, ...props }: Props) {
 								<input
 									id={inputId}
 									type="search"
-									autoFocus
+									autoFocus={hasPhysicalKeyboard}
 									placeholder="Search for a place..."
 									value={inputValue}
 									onChange={(e) => setInputValue(e.target.value)}
