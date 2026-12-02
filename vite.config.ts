@@ -16,6 +16,9 @@ const config = defineConfig({
 		tanstackStart(),
 		viteReact(),
 	],
+	build: {
+		cssTarget: "chrome123",
+	},
 });
 
 export default config;
