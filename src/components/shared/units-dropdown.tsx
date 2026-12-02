@@ -49,7 +49,7 @@ export default function UnitsDropdown({ className }: Props) {
 
 	return (
 		<MenuTrigger
-			placement="bottom end"
+			placement="bottom start"
 			popoverClassName={cn("min-inline-50", className)}>
 			<Button variant="secondary" className="group flex gap-2 *:shrink-0">
 				<Settings className="block-[1.1em] inline-auto" />
