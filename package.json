@@ -1,5 +1,5 @@
 {
-	"name": "weather-app",
+	"name": "forecast",
 	"private": true,
 	"type": "module",
 	"imports": {
