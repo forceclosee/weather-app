@@ -3,13 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 
 import { useMediaQuery } from "#/hook/use-media-query";
+import { site } from "#/lib/site";
 
 import EditProfileForm from "#/components/profile/edit-profile-form";
 import { Link } from "#/components/ui/link";
 
 export const Route = createFileRoute("/_profile/settings/profile")({
 	head: () => ({
-		meta: [{ title: "Edit Profile | ForeCast" }],
+		meta: [{ title: `Edit Profile | ${site.title}` }],
 	}),
 	component: RouteComponent,
 });

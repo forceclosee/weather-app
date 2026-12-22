@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import z from "zod";
 
+import { site } from "#/lib/site";
+
 import LoginForm from "#/components/auth/login-form";
 import AuthCard from "#/components/shared/auth-card";
 import { Separator } from "#/components/ui/base-separator";
-
 import OtpLogin from "#/components/auth/otp-login";
 import { Link } from "#/components/ui/link";
 
@@ -15,7 +16,7 @@ const loginSearchSchema = z.object({
 
 export const Route = createFileRoute("/_auth/login")({
 	head: () => ({
-		meta: [{ title: "Login | ForeCast" }],
+		meta: [{ title: `Login | ${site.title}` }],
 	}),
 	validateSearch: loginSearchSchema,
 	component: RouteComponent,

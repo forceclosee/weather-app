@@ -10,6 +10,7 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 
 import TanStackQueryDevtools from "#/integrations/tanstack-query/devtools";
+import { site } from "#/lib/site";
 import { getSession } from "#/utils/auth.functions";
 
 import favicon from "/favicon.ico";
@@ -39,33 +40,33 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 				content: "width=device-width, initial-scale=1.0",
 			},
 			{
-				title: "ForeCast | Your Trusted Weather Forecast",
+				title: `${site.title} | ${site.tagline}`,
 			},
 			{
 				name: "author",
-				content: "Force Close",
+				content: site.author,
 			},
 			{
 				name: "description",
-				content: "",
+				content: site.description,
 			},
 
 			// OG Tags
 			{
 				property: "og:title",
-				content: "ForeCast | Reliable Weather Forecast",
+				content: `${site.title} | ${site.tagline}`,
 			},
 			{
 				property: "og:description",
-				content: "",
+				content: site.description,
 			},
 			{
 				property: "og:image",
-				content: "",
+				content: site.ogImage,
 			},
 			{
 				property: "og:url",
-				content: "",
+				content: site.ogUrl,
 			},
 			{
 				property: "og:type",
@@ -73,7 +74,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 			},
 			{
 				property: "og:site_name",
-				content: "Force Close Portfolio",
+				content: site.title,
 			},
 		],
 		links: [
@@ -117,7 +118,7 @@ function RootComponent() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en" className="root-scroll bg-bg-page" suppressHydrationWarning>
+		<html lang="en" className="bg-bg-page root-scroll" suppressHydrationWarning>
 			<head>
 				<HeadContent />
 			</head>

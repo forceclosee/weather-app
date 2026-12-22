@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
+import { site } from "#/lib/site";
+
 import ResendOtp from "#/components/profile/resend-otp";
 import ResetPasswordForm from "#/components/profile/reset-password-form";
 import ResetPasswordVerifyOtpForm from "#/components/profile/reset-password-verify-otp-form";
@@ -8,7 +10,7 @@ import NewPasswordForm from "#/components/profile/new-password-form";
 
 export const Route = createFileRoute("/_profile/reset-password")({
 	head: () => ({
-		meta: [{ title: "Reset Password | ForeCast" }],
+		meta: [{ title: `Reset Password | ${site.title}` }],
 	}),
 	component: RouteComponent,
 });

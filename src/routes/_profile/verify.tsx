@@ -1,11 +1,13 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
+import { site } from "#/lib/site";
+
 import OtpVerifyEmailForm from "#/components/profile/otp-verify-email-form";
 import ResendOtp from "#/components/profile/resend-otp";
 
 export const Route = createFileRoute("/_profile/verify")({
 	head: () => ({
-		meta: [{ title: "Verify OTP | ForeCast" }],
+		meta: [{ title: `Verify OTP | ${site.title}` }],
 	}),
 
 	beforeLoad: async ({ context }) => {
