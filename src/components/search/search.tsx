@@ -84,7 +84,6 @@ export default function Search({ className, ...props }: Props) {
 									placeholder="Search for a place..."
 									value={inputValue}
 									onChange={(e) => setInputValue(e.target.value)}
-									onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
 									className="flex-1 hide-default-clear bg-transparent py-3 outline-transparent"
 								/>
 
