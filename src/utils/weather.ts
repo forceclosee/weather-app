@@ -15,7 +15,7 @@ export const getWeatherDetails = ({ wmoCode, isDay }: Params) => {
 	const fallback = {
 		description: "Unknown weather",
 		image:
-			"https://res.cloudinary.com/dspqgpnvq/image/upload/v1789653357/unknown_opdlnr.png",
+			"https://res.cloudinary.com/dspqgpnvq/image/upload/v1791523885/unknown_tercxi.svg",
 	};
 
 	if (valid && day) {
