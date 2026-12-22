@@ -30,7 +30,7 @@ export function ModalOverlay({ className, ...props }: ModalOverlayProps) {
 	return (
 		<AriaModalOverlay
 			className={cn(
-				"fixed inset-0 z-modal grid items-center justify-items-center overflow-y-auto bg-black/50 p-4 backdrop-blur-sm sm:p-8",
+				"fixed inset-0 z-modal grid items-center justify-items-center overflow-y-auto bg-black/50 backdrop-blur-sm sm:p-8",
 				className,
 			)}
 			{...props}
@@ -48,7 +48,7 @@ export function Modal({ className, children, ...props }: ModalProps) {
 	return (
 		<AriaModal
 			className={cn(
-				"overflow-y-auto rounded-2xl border border-border-muted bg-bg-card p-6 text-text shadow-xl outline-none inline-full max-block-[calc(var(--visual-viewport-height)*0.9)] squircle",
+				"overflow-y-auto border border-border-muted bg-bg-card p-6 text-text shadow-xl outline-none block-full inline-full sm:rounded-2xl sm:block-auto sm:max-block-[calc(var(--visual-viewport-height)*0.9)] sm:squircle",
 				className,
 			)}
 			{...props}>

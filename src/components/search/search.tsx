@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ComponentProps } from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps } from "react";
 
 import { SearchIcon, X } from "lucide-react";
 
@@ -20,6 +20,8 @@ interface Props extends ComponentProps<"div"> {}
 
 export default function Search({ className, ...props }: Props) {
 	const inputId = useId();
+
+	const inputRef = useRef<HTMLInputElement>(null);
 
 	const [hasPhysicalKeyboard, setHasPhysicalKeyboard] = useState(false);
 
@@ -75,6 +77,7 @@ export default function Search({ className, ...props }: Props) {
 								</label>
 
 								<input
+									ref={inputRef}
 									id={inputId}
 									type="search"
 									autoFocus={hasPhysicalKeyboard}
@@ -88,7 +91,10 @@ export default function Search({ className, ...props }: Props) {
 								{inputValue && (
 									<button
 										type="button"
-										onClick={() => setInputValue("")}
+										onClick={() => {
+											setInputValue("");
+											inputRef.current?.focus();
+										}}
 										className="cursor-pointer p-1"
 										aria-label="Clear search">
 										<X strokeWidth={3} className="block-4 inline-auto" />
