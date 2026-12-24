@@ -1,252 +1,192 @@
-Welcome to your new TanStack Start app!
+# ForeCast
 
-# Getting Started
+**Your Trusted Weather Forecast** • a full-stack weather app built for the [Frontend Mentor Weather app challenge](https://www.frontendmentor.io/challenges/weather-app-K1FhddVm49), extended with accounts and saved favourite locations.
 
-To run this application:
+<div align="center">
+  <a href="https://tanstack.com/start/latest">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Tanstack%20Start.svg?theme=green&amp;logo=tanstack&amp;mode=dark">
+      <img alt="badge" src="https://shieldcn.dev/badge/Tanstack%20Start.svg?theme=green&amp;logo=tanstack&amp;mode=light">
+    </picture>
+  </a>
+  <a href="https://react.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/React.svg?variant=branded&amp;brand=react">
+      <img alt="React" src="https://shieldcn.dev/badge/React.svg?variant=branded&amp;brand=react&amp;mode=light">
+    </picture>
+  </a>
+  <a href="https://www.typescriptlang.org/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/TypeScript.svg?brand=typescript&amp;mode=dark">
+      <img alt="TypeScript" src="https://shieldcn.dev/badge/TypeScript.svg?brand=typescript&amp;mode=light">
+    </picture>
+  </a>
+  <a href="https://tailwindcss.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Tailwind%20CSS.svg?brand=tailwindcss&amp;mode=dark">
+      <img alt="Tailwind CSS" src="https://shieldcn.dev/badge/Tailwind%20CSS.svg?brand=tailwindcss&amp;mode=light">
+    </picture>
+  </a>
+</div>
 
-```bash
-pnpm install
-pnpm dev
-```
+![](./public/screenshot.png)
 
-# Building For Production
+<details>
+<summary>Table of Contents</summary>
 
-To build this application for production:
+- [What This Does](#what-this-does)
+- [Demo](#demo)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Setup](#setup)
+  - [Scripts](#scripts)
+- [How It Works](#how-it-works)
+- [What I Learned](#what-i-learned)
+- [Future Ideas](#future-ideas)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
 
-```bash
-pnpm build
-```
+</details>
 
-## Styling
+## What This Does
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
+ForeCast turns [Open-Meteo](https://open-meteo.com/) data into a clean dashboard: current conditions, a 7-day forecast, and an hourly breakdown for any location you search for or share via your browser's geolocation. No API key is needed for weather data.
 
-### Removing Tailwind CSS
+It goes beyond the challenge brief with real user accounts: email/password sign-up, one-time-code email verification, password reset, profile settings, and up to 10 saved favourite locations per verified user.
 
-If you prefer not to use Tailwind CSS:
+## Demo
 
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
+- **Live site:** https://forecast.web.id/
 
-## Linting & Formatting
+## Features
 
-This project uses [Biome](https://biomejs.dev/) for linting and formatting. The following scripts are available:
+- **Location search** with autocomplete results from Open-Meteo's geocoding API, plus a "use my location" button backed by the Geolocation API (with a polyfill fallback)
+- **Current weather**: temperature, condition icon, feels-like temperature, humidity, wind speed, and precipitation
+- **7-day daily forecast** with high/low temperatures and weather icons
+- **Hourly forecast** with a day selector to step through the week
+- **Metric / Imperial toggle** for temperature, wind speed, and precipitation
+- **Accounts**: sign up, sign in, email OTP verification, password reset
+- **Favourite locations**: save, list, and remove up to 10 locations (requires a verified email)
+- **Account settings**: update profile details, change email (OTP-verified), change password
+- Responsive layout, keyboard-accessible controls, visible focus states, and loading/error/empty states
 
+## Tech Stack
 
-```bash
-pnpm lint
-pnpm format
-pnpm check
-```
+| Layer               | Tech                                                            |
+| ------------------- | --------------------------------------------------------------- |
+| Framework           | TanStack Start + React 19 (TanStack Router, Query, Form, Store) |
+| Styling             | Tailwind CSS v4 (container queries, CSS logical properties)     |
+| UI primitives       | React Aria Components, Base UI, Lucide icons                    |
+| Auth                | Better Auth (email/password + `emailOTP` plugin)                |
+| Database            | Neon Postgres + Drizzle ORM                                     |
+| Transactional email | Resend + React Email                                            |
+| Validation          | Zod                                                             |
+| Dates & time zones  | Luxon                                                           |
+| Tooling             | Vite 8, TypeScript 7, Biome, pnpm                               |
+| Hosting             | Cloudflare Workers via Wrangler                                 |
 
+## Getting Started
 
-## Deploy with Nitro
+### Prerequisites
 
-This project uses Nitro as a generic server adapter, so it can run on any Node-compatible host.
+- **Node.js 22.12+** (minimum required by TanStack Start)
+- **pnpm 12.5.1** (pinned via `packageManager` in `package.json`; run `corepack enable` if needed)
+- A **Neon Postgres** database and its connection string
+- A **Resend** account and API key (for OTP emails)
+- Optional, for deployment: a Cloudflare account with Wrangler authenticated
 
-```bash
-npm run build
-node dist/server/index.mjs
-```
+### Setup
 
-The build output is a self-contained Node server. To deploy, push the `dist/` directory to your host (Render, Fly.io, your own VPS, etc.) and run the server command above.
-
-For host-specific presets (Vercel, Netlify, Cloudflare, AWS Lambda, etc.) and tuning, see https://v3.nitro.build/deploy.
-
-
-## Setting up Better Auth
-
-1. Generate and set the `BETTER_AUTH_SECRET` environment variable in your `.env.local`:
+1. Clone the repository
 
    ```bash
-   pnpm dlx @better-auth/cli secret
+   git clone git@github.com:forceclosee/weather-app.git
    ```
 
-2. Visit the [Better Auth documentation](https://www.better-auth.com) to unlock the full potential of authentication in your app.
+2. Go to the project directory
 
-### Adding a Database (Optional)
+   ```bash
+   cd weather-app
+   ```
 
-Better Auth can work in stateless mode, but to persist user data, add a database:
+3. Install dependencies
 
-```typescript
-// src/lib/auth.ts
-import { betterAuth } from "better-auth";
-import { Pool } from "pg";
+   ```bash
+   pnpm install
+   ```
 
-export const auth = betterAuth({
-  database: new Pool({
-    connectionString: process.env.DATABASE_URL,
-  }),
-  // ... rest of config
-});
-```
+4. Rename `.env.example` to `.env` in the project root and add the environment variable
 
-Then run migrations:
+5. Apply the database migrations
+
+   ```bash
+   pnpm db:migrate    # applies migrations in src/db/migrations
+   ```
+
+6. Start the dev server
+
+   ```bash
+   pnpm dev           # http://localhost:3000
+   ```
+
+To preview the OTP email template locally:
 
 ```bash
-pnpm dlx @better-auth/cli migrate
+pnpm email:dev        # http://localhost:5000, templates live in src/emails
 ```
 
+### Scripts
 
-## Setting up Neon
+| Command                         | Purpose                                              |
+| ------------------------------- | ---------------------------------------------------- |
+| `pnpm dev`                      | Start the Vite dev server on port 3000               |
+| `pnpm build` / `pnpm preview`   | Build and preview the production bundle              |
+| `pnpm deploy`                   | Build and deploy to Cloudflare Workers with Wrangler |
+| `pnpm db:generate`              | Generate Drizzle migrations from the schema          |
+| `pnpm db:migrate`               | Apply pending migrations                             |
+| `pnpm db:push` / `pnpm db:pull` | Push schema to / pull schema from the database       |
+| `pnpm db:studio`                | Open Drizzle Studio                                  |
+| `pnpm email:dev`                | Preview React Email templates on port 5000           |
+| `pnpm check`                    | Run Biome checks (lint + format)                     |
+| `pnpm fix`                      | Auto-fix Biome issues                                |
 
-When running the `dev` command, `vite-plugin-neon-new` will identify there is not a database setup. It will then create and seed a claimable database.
+## How It Works
 
-It is the same process as [Neon Launchpad](https://neon.new).
+- **Third-party APIs are proxied through server functions.** Weather (`src/utils/weather.functions.ts`), geocoding, and reverse geocoding run as TanStack Start `createServerFn` handlers; responses are validated with Zod so the client only ever sees typed, clean data. TanStack Query wraps these calls with caching, loading, and error states.
+- **Units are pushed down to the API.** The chosen unit system is translated into Open-Meteo query parameters (`temperature_unit`, `wind_speed_unit`, `precipitation_unit`) rather than converted on the client.
+- **Session-aware routing.** The root route loads the Better Auth session; protected routes (`_profile/dashboard`, `_profile/settings`) redirect unauthenticated users to `/login?redirect=...`.
+- **OTP email flows.** Better Auth's `emailOTP` plugin triggers Resend emails for verification, sign-in, password reset, and email change, rendered from a single React Email template (`src/emails/otp-email.tsx`).
+- **Favourite limits are enforced in the database.** `addFavouriteLocation` runs a transaction with a per-user advisory lock (`pg_advisory_xact_lock`) and inserts only when the user has fewer than 10 favourites, so concurrent requests can't exceed the cap. Expected failures come back as discriminated unions (`{ ok: true } | { ok: false, reason }`) rather than thrown errors.
+- **Accessibility is built in, not bolted on.** The UI is composed from accessible primitives (React Aria Components, Base UI) and small hooks for roving tab index, outside-click dismissal, scroll locking, and focus trapping.
+- **Deployment.** `pnpm deploy` builds the app and ships it to Cloudflare Workers using `wrangler.jsonc`.
 
-> [!IMPORTANT]  
-> Claimable databases expire in 72 hours.
+## What I Learned
 
+- Sending one-time-code (OTP) emails with Resend, wired through Better Auth's `emailOTP` plugin and rendered with React Email.
+- Using database transaction queries to enforce the per-user favourites limit safely under concurrent requests (`pg_advisory_xact_lock`).
 
+## Future Ideas
 
-## Routing
+- [ ] Add automated tests (Zod schema unit tests and server-function integration tests) — there's no test script yet
+- [ ] Surface the favourites list more prominently (e.g. quick-switch on the dashboard)
+- [ ] Add more forecast detail (UV index, sunrise/sunset) behind a secondary panel
 
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
+## License
 
-### Adding A Route
+MIT © 2026 Force Close — see [LICENSE](./LICENSE).
 
-To add a new route to your application just add a new file in the `./src/routes` directory.
+## Acknowledgements
 
-TanStack will automatically generate the content of the route file for you.
+- Challenge brief and designs: [Frontend Mentor Weather app challenge](https://www.frontendmentor.io/challenges/weather-app-K1FhddVm49) (original brief kept in [`.docs/README.md`](./.docs/README.md))
+- Weather and geocoding data: [Open-Meteo](https://open-meteo.com/)
+- Reverse geocoding: [Big Data Cloud](https://www.bigdatacloud.com/)
+- Weather icon by me with inspiration from [Open Weather](https://openweathermap.org/api/weather-conditions) with [mapping from WMO code by Leo Ueno](https://gist.github.com/stellasphere/9490c195ed2b53c707087c8c2db4ec0c)
+- Base cloud [Image by starline on Magnific](https://www.magnific.com/free-vector/line-style-clouds-set-eight_17819629.htm#fromView=keyword&page=1&position=41&uuid=3a11196f-b107-418e-bfe9-fa44f2060fab&track=ais_hybrid&query=Cloud+svg)
+- Base lightning, snow, and wind from [SVG Repo](https://www.svgrepo.com/)
+- Fonts: Bricolage Grotesque and DM Sans via [Fontsource](https://fontsource.org/)
 
-Now that you have two routes you can use a `Link` component to navigate between them.
+---
 
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from "@tanstack/react-router";
-```
-
-Then anywhere in your JSX you can use it like so:
-
-```tsx
-<Link to="/about">About</Link>
-```
-
-This will create a link that will navigate to the `/about` route.
-
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
-
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-})
-```
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-## Server Functions
-
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
-
-```tsx
-import { createServerFn } from '@tanstack/react-start'
-
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString()
-})
-
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('')
-  
-  useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-  
-  return <div>Server time: {time}</div>
-}
-```
-
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-})
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
-  },
-  component: PeopleComponent,
-})
-
-function PeopleComponent() {
-  const data = Route.useLoaderData()
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  )
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+_Last reviewed: December 2026_
