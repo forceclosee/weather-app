@@ -74,8 +74,6 @@ function DailyWeatherContent() {
 		return `${Math.round(temperature)}${data.daily_units.temperature_2m_min}`;
 	});
 
-	// const minTemperatures = data.daily.temperature_2m_min;
-
 	const dayLength = data.daily.time.length;
 
 	// icon with dark color that should be inverted to make visible on dark mode
