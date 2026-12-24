@@ -113,10 +113,10 @@ function HourlyWeatherContent() {
 	// unique days for dropdown items
 	const days = [...new Set(allDays)];
 
-	// update days store on mount
+	// update days store
 	useEffect(() => {
 		updateDaysState({ days: days });
-	}, []);
+	}, [days]);
 
 	const times = data.hourly.time.map((time) => {
 		return getFormattedTime({ timestamp: time, timezone: timezone });

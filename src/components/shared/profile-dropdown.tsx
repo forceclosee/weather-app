@@ -112,6 +112,7 @@ export default function ProfileDropdown() {
 					style={{ anchorName: anchorDropdownTrigger }}
 					onClick={() => setIsOpen((prev) => !prev)}
 					onKeyDown={(e) => e.key === "Escape" && setIsOpen(false)}
+					aria-label="Open profile menu"
 					aria-haspopup="menu"
 					aria-expanded={isOpen}
 					aria-controls={ariaControls}>
