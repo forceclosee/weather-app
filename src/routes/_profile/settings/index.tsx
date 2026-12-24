@@ -2,12 +2,13 @@ import { useEffect } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
 import { useMediaQuery } from "#/hook/use-media-query";
+import { site } from "#/lib/site";
 
 import SettingsNav from "#/components/shared/settings-nav";
 
 export const Route = createFileRoute("/_profile/settings/")({
 	head: () => ({
-		meta: [{ title: "Settings | ForeCast" }],
+		meta: [{ title: `Settings | ${site.title}` }],
 	}),
 	component: RouteComponent,
 });

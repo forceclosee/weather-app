@@ -2,13 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 
 import { useMediaQuery } from "#/hook/use-media-query";
+import { site } from "#/lib/site";
 
 import ChangePasswordForm from "#/components/profile/change-password-form";
 import { Link } from "#/components/ui/link";
 
 export const Route = createFileRoute("/_profile/settings/password")({
 	head: () => ({
-		meta: [{ title: "Change Password | ForeCast" }],
+		meta: [{ title: `Change Password | ${site.title}` }],
 	}),
 	component: RouteComponent,
 });

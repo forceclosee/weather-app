@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 
 import { useMediaQuery } from "#/hook/use-media-query";
+import { site } from "#/lib/site";
 
 import ChangeEmailForm from "#/components/profile/change-email-form";
 import ChangeEmailVerifyOtpForm from "#/components/profile/change-email-verify-otp-form";
@@ -12,7 +13,7 @@ import { Link } from "#/components/ui/link";
 
 export const Route = createFileRoute("/_profile/settings/email")({
 	head: () => ({
-		meta: [{ title: "Change Email | ForeCast" }],
+		meta: [{ title: `Change Email | ${site.title}` }],
 	}),
 	component: RouteComponent,
 });

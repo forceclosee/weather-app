@@ -1,11 +1,13 @@
 import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
 
+import { site } from "#/lib/site";
+
 import ProfileDetails from "#/components/profile/profile-details";
 import VerifyBanner from "#/components/profile/verify-banner";
 
 export const Route = createFileRoute("/_profile/dashboard")({
 	head: () => ({
-		meta: [{ title: "Dashboard | ForeCast" }],
+		meta: [{ title: `Dashboard | ${site.title}` }],
 	}),
 
 	beforeLoad: async ({ context, location }) => {

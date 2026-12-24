@@ -12,6 +12,15 @@ const resendApiKey = createServerOnlyFn(() => {
 
 const resend = new Resend(resendApiKey());
 
+const from = () => {
+	const email = process.env.RESEND_EMAIL;
+	if (!email) {
+		throw new Error("email have not been set");
+	}
+
+	return email;
+};
+
 interface SendEmailParams {
 	type: "sign-in" | "email-verification" | "forget-password" | "change-email";
 	to: string;
@@ -27,7 +36,7 @@ export async function sendEmail({ type, to, otp }: SendEmailParams) {
 	} satisfies Record<SendEmailParams["type"], string>;
 
 	await resend.emails.send({
-		from: "Forecast <no-reply@verify.forecast.web.id>",
+		from: from(),
 		to: to,
 		subject: subject[type],
 		react: OtpEmail({ type, otp }),
