@@ -30,8 +30,8 @@ export default function SearchResult({ searchValue, setIsOpen }: Props) {
 				},
 				timezone: loc.timezone,
 				city: loc.name,
-				province: loc.admin1,
-				country: loc.country,
+				province: loc.admin1 ?? "",
+				country: loc.country ?? loc.name,
 				countryCode: loc.country_code.toLowerCase(),
 			};
 			return location;
