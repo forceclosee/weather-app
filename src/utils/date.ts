@@ -48,7 +48,3 @@ export const getFormattedJsDate = (timestamp: Date) => {
 
 	return fullDate;
 };
-
-function capitalizeFirstLetter(value: string | null) {
-	return String(value).charAt(0).toUpperCase() + String(value).slice(1);
-}
