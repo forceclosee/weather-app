@@ -56,7 +56,7 @@ export default function UnitsDropdown({ className }: Props) {
 			popoverClassName={cn("min-inline-50", className)}>
 			<Button variant="secondary" className="group flex gap-2 *:shrink-0">
 				<Settings className="block-[1.1em] inline-auto" />
-				<span className="hidden shrink-0 min-[26rem]:inline">Units</span>
+				<span className="sr-only shrink-0 min-[26rem]:not-sr-only">Units</span>
 				<ChevronDown
 					strokeWidth={3}
 					className="hidden transition-transform duration-200 block-[1.1em] inline-auto group-data-pressed:rotate-180 min-[23rem]:inline"

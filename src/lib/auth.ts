@@ -14,6 +14,7 @@ export const auth = betterAuth({
 	}),
 	emailAndPassword: {
 		enabled: true,
+		revokeSessionsOnPasswordReset: true,
 	},
 	plugins: [
 		emailOTP({
@@ -61,4 +62,8 @@ export const auth = betterAuth({
 		}),
 		tanstackStartCookies(),
 	],
+	rateLimit: { enabled: true, storage: "database" },
+	advanced: {
+		ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
+	},
 });

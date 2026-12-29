@@ -9,7 +9,7 @@ export const getLocation = createServerFn()
 		if (!data.trim()) {
 			throw new Error("Search query required");
 		}
-		return data;
+		return encodeURIComponent(data);
 	})
 	.handler(async ({ data }) => {
 		const url = `https://geocoding-api.open-meteo.com/v1/search?name=${data}&count=5`;
@@ -25,7 +25,7 @@ export const getLocation = createServerFn()
 			const result = geocodingSchema.safeParse(rawApiData);
 
 			if (result.error) {
-				throw new Error(result.error?.message);
+				throw new FetchError(result.error?.message);
 			}
 
 			return result.data;

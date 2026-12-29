@@ -2,9 +2,10 @@ import { createServerFn } from "@tanstack/react-start";
 import { eq } from "drizzle-orm";
 
 import { getSession, ensureSession } from "#/utils/auth.functions";
-import type { Units } from "#/types";
+
 import { db } from "#/db";
 import { units } from "#/db/schema/units-schema";
+import { unitsSchema } from "#/lib/schema/units-schema";
 
 export const getUnits = createServerFn({ method: "GET" }).handler(async () => {
 	const session = await getSession();
@@ -21,7 +22,7 @@ export const getUnits = createServerFn({ method: "GET" }).handler(async () => {
 });
 
 export const updateUnits = createServerFn({ method: "POST" })
-	.validator((data: Units) => data)
+	.validator(unitsSchema)
 	.handler(async ({ data }) => {
 		const session = await ensureSession();
 
@@ -43,7 +44,7 @@ export const updateUnits = createServerFn({ method: "POST" })
 
 // save the selected units to database after signup and login (if the user don't have saved in the database yet)
 export const seedUnits = createServerFn({ method: "POST" })
-	.validator((data: Units) => data)
+	.validator(unitsSchema)
 	.handler(async ({ data }) => {
 		const session = await ensureSession();
 

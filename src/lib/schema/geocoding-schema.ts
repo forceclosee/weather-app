@@ -12,10 +12,10 @@ const locationSchema = z.object({
 	timezone: z.string(),
 	population: z.number().optional(),
 	postcodes: z.array(z.string()).optional(),
-	country_id: z.number(),
-	country: z.string(),
-	admin1_id: z.number(),
-	admin1: z.string(),
+	country_id: z.number().optional(),
+	country: z.string().optional(),
+	admin1_id: z.number().optional(),
+	admin1: z.string().optional(),
 
 	admin2_id: z.number().optional(),
 	admin2: z.string().optional(),
@@ -26,7 +26,7 @@ const locationSchema = z.object({
 });
 
 export const geocodingSchema = z.object({
-	results: z.array(locationSchema),
+	results: z.array(locationSchema).default([]),
 	generationtime_ms: z.number(),
 });
 

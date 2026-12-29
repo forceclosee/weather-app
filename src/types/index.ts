@@ -1,10 +1,13 @@
 import type { Location as InputLocation } from "#/lib/schema/location-schema";
+import type { Units as UnitsSchema } from "#/lib/schema/units-schema";
 
-export type Temperature = "celcius" | "fahrenheit";
+export interface Units extends UnitsSchema {}
 
-export type WindSpeed = "kmh" | "mph" | "ms" | "kn";
+export type Temperature = UnitsSchema["temperature"];
 
-export type Precipitation = "milimeters" | "inch";
+export type WindSpeed = UnitsSchema["windSpeed"];
+
+export type Precipitation = UnitsSchema["precipitation"];
 
 export type Days =
 	| "Today"
@@ -16,12 +19,6 @@ export type Days =
 	| "Thursday"
 	| "Friday"
 	| "Saturday";
-
-export interface Units {
-	temperature: Temperature;
-	windSpeed: WindSpeed;
-	precipitation: Precipitation;
-}
 
 export interface Coordinates {
 	latitude: number;
