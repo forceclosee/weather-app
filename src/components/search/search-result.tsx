@@ -70,7 +70,14 @@ export default function SearchResult({ searchValue, setIsOpen }: Props) {
 			)}
 
 			{/* error state */}
-			{(isError || (isSuccess && locations.length === 0)) && (
+			{isError && (
+				<p className="text-base font-medium text-text-error">
+					Failed to load locations, Please try again.
+				</p>
+			)}
+
+			{/* empty state */}
+			{isSuccess && locations.length === 0 && (
 				<p className="text-base font-medium text-text-error">
 					No location found, Please use a different search term.
 				</p>

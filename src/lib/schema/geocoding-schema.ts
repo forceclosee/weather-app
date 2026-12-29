@@ -26,7 +26,7 @@ const locationSchema = z.object({
 });
 
 export const geocodingSchema = z.object({
-	results: z.array(locationSchema),
+	results: z.array(locationSchema).default([]),
 	generationtime_ms: z.number(),
 });
 
