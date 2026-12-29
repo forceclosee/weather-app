@@ -97,7 +97,7 @@ export default function ProfileDropdown() {
 		return (
 			<Link to="/login" className="gap-2">
 				<LogIn className="block-[1.3em] inline-auto" />
-				<span className="hidden min-[28rem]:inline">Login</span>
+				<span className="sr-only min-[28rem]:not-sr-only">Login</span>
 			</Link>
 		);
 	}

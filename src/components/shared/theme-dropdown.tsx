@@ -46,7 +46,7 @@ export default function ThemeDropdown({ className }: Props) {
 				className="group flex gap-2 *:shrink-0"
 				style={{ anchorName: anchorDropdownTrigger }}>
 				{getThemeIcon()}
-				<span className="hidden min-[32rem]:inline">Theme</span>
+				<span className="sr-only min-[32rem]:not-sr-only">Theme</span>
 				<ChevronDown
 					strokeWidth={3}
 					className="hidden transition-transform duration-200 block-[1.1em] inline-auto group-data-pressed:rotate-180 min-[23rem]:inline"
