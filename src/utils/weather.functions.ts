@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
 import { weatherSchema } from "#/lib/schema/weather-schema";
+import { weatherParamsSchema } from "#/lib/schema/weather-params-schema";
 
 import type { Locations, Units } from "#/types";
 
@@ -9,7 +10,7 @@ export interface WeatherParams extends Locations, Units {}
 class FetchError extends Error {}
 
 export const getWeather = createServerFn()
-	.validator((data: WeatherParams) => data)
+	.validator(weatherParamsSchema)
 	.handler(async ({ data }) => {
 		const {
 			coordinates: { latitude, longitude },
